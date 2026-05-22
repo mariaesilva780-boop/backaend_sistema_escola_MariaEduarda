@@ -1,13 +1,38 @@
-// import express from "express";
-// const router = express.Router()
+import express from "express";
 
-import { Router } from "express";
-import { login, registrar } from "../controllers/authController.js";
+const router = express.Router();
 
-const router = Router();
+/**
+ * @swagger
+ * tags:
+ *   name: Auth
+ *   description: Rotas de autenticação
+ */
 
-router.post("/registrar", registrar);
-router.post("/login", login);
+/**
+ * @swagger
+ * /auth/login:
+ *   post:
+ *     summary: Realiza login
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *               senha:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Login realizado com sucesso
+ */
+
+router.post("/login", (req, res) => {
+  res.status(200).json({ token: "teste" });
+});
 
 export default router;
-
